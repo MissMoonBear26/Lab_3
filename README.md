@@ -1,11 +1,11 @@
-# Lab_3# 🎓 Laboratorio #3 - Sistema de Admisión (HTML5, Bootstrap y PHP)
+# 🌸 Laboratorio 3 - Sistema de Admisión (HTML5, Bootstrap y PHP)
 
 <div align="center">
 
 ## 💻 Desarrollo Web
 
 **Universidad Tecnológica de Panamá**  
-**Facultad de Ingeniería de Sistemas Computacionales**
+**Facultad de Ingeniería en Sistemas Computacionales**
 
 📚 **Módulo II: Diseño Web con HTML5 y CSS3 (Bootstrap v5.3.8)**  
 ⚙️ **Módulo III: Programación de Aplicaciones Web (PHP)**
@@ -14,13 +14,15 @@
 
 ---
 
-## 📋 Descripción
+## 🎀 Descripción
 
-Este repositorio contiene el desarrollo del **Laboratorio #3 de Desarrollo Web** (elaborado por la Ing. Irina Fong), enfocado en la simulación de un **Sistema de Admisión de Aspirantes para la UTP** mediante formularios HTML5, diseño responsivo con **Bootstrap v5.3.8** y procesamiento/validación del lado del servidor con **PHP** (sin uso de base de datos)[cite: 1].
+Este repositorio contiene los ejercicios y el desarrollo del **Laboratorio #3 de Desarrollo Web** (elaborado por la Ing. Irina Fong), enfocado en la simulación de un **Sistema de Admisión de Aspirantes para la UTP** mediante un formulario HTML5, estilos con **Bootstrap v5.3.8** y procesamiento/validación del lado del servidor con **PHP** sin uso de base de datos[cite: 1].
+
+Durante el laboratorio se aplican conceptos de estructura semántica, componentes responsivos, inclusión modular de archivos, validación y formateo de datos, control de rango de edad y subida segura de archivos[cite: 1].
 
 ---
 
-## 🛠️ Tecnologías y Herramientas
+## 🛠️ Tecnologías
 
 <div align="center">
 
@@ -34,37 +36,53 @@ Este repositorio contiene el desarrollo del **Laboratorio #3 de Desarrollo Web**
 
 ---
 
-## 📂 Estructura del Proyecto
+## 📂 Contenido
 
-| 📁 Recurso / Archivo | 📝 Descripción |
+| 📁 Recurso | 📝 Descripción |
 |---|---|
 | `index.php` | Página principal con el formulario visual de registro (`enctype="multipart/form-data"`) |
-| `procesar.php` | Script backend que valida, sanitiza, formatea los datos, verifica la edad y gestiona la carga segura de la fotografía |
-| `includes/header.php` | Componente modular con `<header>`, barra de navegación (`Navbar`) y `Breadcrumb` dinámico según la página actual (`basename`) |
-| `includes/footer.php` | Componente modular con `<footer>`, identificación institucional, enlaces rápidos/contacto y año dinámico (`echo date('Y')`) |
-| `uploaded_files/` | Directorio con permisos de escritura para almacenar las fotografías de los aspirantes de forma segura (protegido contra acceso directo desde el navegador) |
-| `.gitkeep` | Archivo opcional en `uploaded_files/` para mantener la carpeta rastreada en Git si está vacía |
+| `procesar.php` | Backend en PHP que valida, sanitiza, normaliza los datos, verifica la edad y guarda la fotografía |
+| `includes/header.php` | Componente modular con `<header>`, `Navbar` y `Breadcrumb` dinámico según la página actual (`basename`) |
+| `includes/footer.php` | Componente modular con `<footer>`, eslogan/identificación institucional, enlaces rápidos/contacto y año dinámico (`echo date('Y')`) |
+| `uploaded_files/` | Carpeta con permisos de escritura para guardar las fotografías de los aspirantes, protegida contra acceso directo desde el navegador |
+| `.gitkeep` | Archivo oculto opcional para mantener la carpeta `uploaded_files/` en Git cuando esté vacía |[cite: 1]
 
 ---
 
-## 📝 Especificaciones del Formulario y Procesamiento
+## 📚 Temas trabajados
 
-### 1. Interfaz y Metadatos (`index.php` y `header.php`)
-- Uso de etiquetas semánticas HTML5 (`<header>`, `<main>`, `<section>`, `<footer>`) y componentes de **Bootstrap v5.3.8**[cite: 1].
-- Inclusión de metadatos esenciales: `charset="UTF-8"`, `viewport` (`width=device-width, initial-scale=1.0`), `title`, `description`, `author`, `robots` (`noindex, nofollow`) y `theme-color`[cite: 1].
-- Campos requeridos del aspirante:
-  - **Nombre** (`type="text"`, requerido, con `placeholder`)[cite: 1]
-  - **Apellido** (`type="text"`, requerido, con `placeholder`)[cite: 1]
-  - **Identificación** (`type="text"`, requerido, con `placeholder`)[cite: 1]
-  - **Fecha de Nacimiento** (`type="date"`, requerido)[cite: 1]
-  - **Sexo** (requerido: *Hombre* / *Mujer*)[cite: 1]
-  - **Fotografía del Aspirante** (formatos permitidos: `jpg`, `jpeg`, `png`, `gif`, `webp`)[cite: 1]
-  - Botón de envío: **Registrar Aspirante**[cite: 1]
+### 🌐 HTML5 y Bootstrap v5.3.8
 
-### 2. Validaciones, Seguridad y Formato (`procesar.php`)
-- Verificación de campos obligatorios no vacíos mediante estructuras condicionales (`if`)[cite: 1].
-- **Seguridad y saneamiento:** aplicación de `htmlspecialchars()` y `strip_tags()` para prevenir inyección de código/XSS[cite: 1].
-- **Normalización de texto:**
-  - `trim()` para eliminar espacios sobrantes al inicio y final[cite: 1].
-  - `ucwords(strtolower())` en **Nombre** y **Apellido** para estandarizar a formato tipo título (ej. `"sofia"` $\rightarrow$ `"Sofía"`, `"norma"` $\rightarrow$ `"Norma"`)[cite: 1].
-  - `strtoupper()` para campos de identificación o códigos en mayúsculas
+- 📄 Estructura básica de documentos HTML5 y etiquetas semánticas (`<header>`, `<main>`, `<section>`, `<footer>`)
+- ⚙️ Configuración de metadatos (`UTF-8`, `viewport` con `initial-scale=1.0`, `title`, `description`, `author`, `robots` y `theme-color`)
+- 📱 Diseño responsivo con **Bootstrap v5.3.8** (`Navbar`, `Breadcrumb`, formulario y pie de página)
+- 📝 Campos requeridos de formulario (`type="text"`, `type="date"`, `placeholder`, selección de sexo *Hombre* / *Mujer* y carga de archivo)
+- 📤 Envío de archivos mediante `enctype="multipart/form-data"` y botón **Registrar Aspirante**[cite: 1]
+
+### ⚙️ PHP y Seguridad
+
+- 🧩 Modularización mediante `include` para `header.php` y `footer.php`
+- 🧭 Detección de página activa con `basename($_SERVER['PHP_SELF'])` para las migas de pan (`Breadcrumb`)
+- ✅ Validación de campos obligatorios y verificación de edad en el rango de **18 a 70 años**
+- 🛡️ Saneamiento de entradas con `htmlspecialchars()` y `strip_tags()` para prevenir XSS e inyección de etiquetas
+- 🔤 Normalización de texto con `trim()`, `ucwords(strtolower())` (formato título en nombre y apellido) y `strtoupper()` (mayúsculas)
+- 🖼️ Validación de extensiones de imagen (`jpg`, `jpeg`, `png`, `gif`, `webp`) y almacenamiento seguro en `./uploaded_files/` restringiendo el acceso directo desde el navegador[cite: 1]
+
+---
+
+## 🎯 Objetivo
+
+Desarrollar competencias técnicas en la creación de aplicaciones web con **HTML5**, **Bootstrap v5.3.8** y **PHP**, simulando un sistema de admisión de aspirantes de la UTP con estructuras semánticas, componentes modulares, validación de datos, control de edad y gestión segura de archivos sin base de datos[cite: 1].
+
+---
+
+<div align="center">
+
+## 👩🏻‍💻 Autora
+
+### 🌷 Nohelis Castro
+
+**Universidad Tecnológica de Panamá**  
+**Facultad de Ingeniería en Sistemas Computacionales**
+
+</div>
